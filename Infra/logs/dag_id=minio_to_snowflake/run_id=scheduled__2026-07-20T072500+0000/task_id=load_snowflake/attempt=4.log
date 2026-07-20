@@ -1,0 +1,95 @@
+[2026-07-20T08:10:01.144+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-07-20T08:10:01.171+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: minio_to_snowflake.load_snowflake scheduled__2026-07-20T07:25:00+00:00 [queued]>
+[2026-07-20T08:10:01.180+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: minio_to_snowflake.load_snowflake scheduled__2026-07-20T07:25:00+00:00 [queued]>
+[2026-07-20T08:10:01.183+0000] {taskinstance.py:2306} INFO - Starting attempt 4 of 4
+[2026-07-20T08:10:01.201+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_snowflake> on 2026-07-20 07:25:00+00:00
+[2026-07-20T08:10:01.213+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'minio_to_snowflake', 'load_snowflake', 'scheduled__2026-07-20T07:25:00+00:00', '--job-id', '192', '--raw', '--subdir', 'DAGS_FOLDER/minio_to_snowflake.py', '--cfg-path', '/tmp/tmpsk24r54e']
+[2026-07-20T08:10:01.216+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=37028) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-07-20T08:10:01.218+0000] {standard_task_runner.py:91} INFO - Job 192: Subtask load_snowflake
+[2026-07-20T08:10:01.219+0000] {standard_task_runner.py:64} INFO - Started process 37042 to run task
+[2026-07-20T08:10:01.300+0000] {task_command.py:426} INFO - Running <TaskInstance: minio_to_snowflake.load_snowflake scheduled__2026-07-20T07:25:00+00:00 [running]> on host 083bd3d4693a
+[2026-07-20T08:10:01.417+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='minio_to_snowflake' AIRFLOW_CTX_TASK_ID='load_snowflake' AIRFLOW_CTX_EXECUTION_DATE='2026-07-20T07:25:00+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-07-20T07:25:00+00:00'
+[2026-07-20T08:10:01.420+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-07-20T08:10:01.457+0000] {connection.py:408} INFO - Snowflake Connector for Python Version: 3.11.0, Python Version: 3.12.4, Platform: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2026-07-20T08:10:01.459+0000] {connection.py:1258} INFO - This connection is in OCSP Fail Open Mode. TLS Certificates would be checked for validity and revocation status. Any other Certificate Revocation related exceptions or OCSP Responder failures would be disregarded in favor of connectivity.
+[2026-07-20T08:10:02.382+0000] {connection.py:547} WARNING - Certificate did not match expected hostname: tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com. Certificate: {'subject': ((('commonName', '*.global.snowflakecomputing.com'),),), 'subjectAltName': [('DNS', '*.global.snowflakecomputing.com'), ('DNS', '*.privatelink.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.snowflakecomputing.com'), ('DNS', '*.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.us-west-2.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.snowflakecomputing.com'), ('DNS', 'global.snowflakecomputing.com'), ('DNS', 'privatelink.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.snowflakecomputing.com'), ('DNS', 'snowflakecomputing.com'), ('DNS', 'us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.aws.snowflakecomputing.com'), ('DNS', 'us-west-2.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.snowflakecomputing.com')]}
+[2026-07-20T08:10:02.384+0000] {connectionpool.py:824} WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(CertificateError("hostname 'tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com' doesn't match either of '*.global.snowflakecomputing.com', '*.privatelink.snowflakecomputing.com', '*.prod3.us-west-2.aws.snowflakecomputing.com', '*.prod3.us-west-2.snowflakecomputing.com', '*.snowflakecomputing.com', '*.us-west-2.aws.privatelink.snowflakecomputing.com', '*.us-west-2.aws.snowflakecomputing.com', '*.us-west-2.privatelink.snowflakecomputing.com', '*.us-west-2.snowflakecomputing.com', 'global.snowflakecomputing.com', 'privatelink.snowflakecomputing.com', 'prod3.us-west-2.aws.snowflakecomputing.com', 'prod3.us-west-2.snowflakecomputing.com', 'snowflakecomputing.com', 'us-west-2.aws.privatelink.snowflakecomputing.com', 'us-west-2.aws.snowflakecomputing.com', 'us-west-2.privatelink.snowflakecomputing.com', 'us-west-2.snowflakecomputing.com'"))': /session/v1/login-request?request_id=ef24568c-c3a5-4911-b12e-16b42fd72ec9&databaseName=STOCKS_MDS&schemaName=COMMON&warehouse=COMPUTE_WH&request_guid=b9078005-5a2c-42ee-8423-787323386111
+[2026-07-20T08:10:03.037+0000] {connection.py:547} WARNING - Certificate did not match expected hostname: tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com. Certificate: {'subject': ((('commonName', '*.global.snowflakecomputing.com'),),), 'subjectAltName': [('DNS', '*.global.snowflakecomputing.com'), ('DNS', '*.privatelink.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.snowflakecomputing.com'), ('DNS', '*.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.us-west-2.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.snowflakecomputing.com'), ('DNS', 'global.snowflakecomputing.com'), ('DNS', 'privatelink.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.snowflakecomputing.com'), ('DNS', 'snowflakecomputing.com'), ('DNS', 'us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.aws.snowflakecomputing.com'), ('DNS', 'us-west-2.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.snowflakecomputing.com')]}
+[2026-07-20T08:10:03.042+0000] {network.py:1029} ERROR - Failed to get the response. Hanging? method: post, url: https://tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com:443/session/v1/login-request?request_id=ef24568c-c3a5-4911-b12e-16b42fd72ec9&databaseName=STOCKS_MDS&schemaName=COMMON&warehouse=COMPUTE_WH&request_guid=b9078005-5a2c-42ee-8423-787323386111, headers:{'Content-Type': 'application/json', 'accept': 'application/snowflake', 'User-Agent': 'PythonConnector/3.11.0 (Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36) CPython/3.12.4', 'Content-Encoding': 'gzip'}, data: {"data": {"CLIENT_APP_ID": "PythonConnector", "CLIENT_APP_VERSION": "3.11.0", "SVN_REVISION": null, "ACCOUNT_NAME": "tkchqwm-pm97744", "LOGIN_NAME": "PHOEBE", "CLIENT_ENVIRONMENT": {"APPLICATION": "PythonConnector", "OS": "Linux", "OS_VERSION": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36", "PYTHON_VERSION": "3.12.4", "PYTHON_RUNTIME": "CPython", "PYTHON_COMPILER": "GCC 12.2.0", "OCSP_MODE": "FAIL_OPEN", "TRACING": 20, "LOGIN_TIMEOUT": null, "NETWORK_TIMEOUT": null, "SOCKET_TIMEOUT": null}, "PASSWORD": "**** "SESSION_PARAMETERS": {"CLIENT_PREFETCH_THREADS": 4}}}
+[2026-07-20T08:10:04.797+0000] {connection.py:547} WARNING - Certificate did not match expected hostname: tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com. Certificate: {'subject': ((('commonName', '*.global.snowflakecomputing.com'),),), 'subjectAltName': [('DNS', '*.global.snowflakecomputing.com'), ('DNS', '*.privatelink.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.snowflakecomputing.com'), ('DNS', '*.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.us-west-2.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.snowflakecomputing.com'), ('DNS', 'global.snowflakecomputing.com'), ('DNS', 'privatelink.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.snowflakecomputing.com'), ('DNS', 'snowflakecomputing.com'), ('DNS', 'us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.aws.snowflakecomputing.com'), ('DNS', 'us-west-2.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.snowflakecomputing.com')]}
+[2026-07-20T08:10:04.799+0000] {connectionpool.py:824} WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(CertificateError("hostname 'tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com' doesn't match either of '*.global.snowflakecomputing.com', '*.privatelink.snowflakecomputing.com', '*.prod3.us-west-2.aws.snowflakecomputing.com', '*.prod3.us-west-2.snowflakecomputing.com', '*.snowflakecomputing.com', '*.us-west-2.aws.privatelink.snowflakecomputing.com', '*.us-west-2.aws.snowflakecomputing.com', '*.us-west-2.privatelink.snowflakecomputing.com', '*.us-west-2.snowflakecomputing.com', 'global.snowflakecomputing.com', 'privatelink.snowflakecomputing.com', 'prod3.us-west-2.aws.snowflakecomputing.com', 'prod3.us-west-2.snowflakecomputing.com', 'snowflakecomputing.com', 'us-west-2.aws.privatelink.snowflakecomputing.com', 'us-west-2.aws.snowflakecomputing.com', 'us-west-2.privatelink.snowflakecomputing.com', 'us-west-2.snowflakecomputing.com'"))': /session/v1/login-request?request_id=b96d7dbe-c5aa-4119-803c-337ecd370aa0&databaseName=STOCKS_MDS&schemaName=COMMON&warehouse=COMPUTE_WH&request_guid=cc166f91-9eb0-4c6f-9147-cf4b89679adf
+[2026-07-20T08:10:05.441+0000] {connection.py:547} WARNING - Certificate did not match expected hostname: tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com. Certificate: {'subject': ((('commonName', '*.global.snowflakecomputing.com'),),), 'subjectAltName': [('DNS', '*.global.snowflakecomputing.com'), ('DNS', '*.privatelink.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.prod3.us-west-2.snowflakecomputing.com'), ('DNS', '*.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.aws.snowflakecomputing.com'), ('DNS', '*.us-west-2.privatelink.snowflakecomputing.com'), ('DNS', '*.us-west-2.snowflakecomputing.com'), ('DNS', 'global.snowflakecomputing.com'), ('DNS', 'privatelink.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.aws.snowflakecomputing.com'), ('DNS', 'prod3.us-west-2.snowflakecomputing.com'), ('DNS', 'snowflakecomputing.com'), ('DNS', 'us-west-2.aws.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.aws.snowflakecomputing.com'), ('DNS', 'us-west-2.privatelink.snowflakecomputing.com'), ('DNS', 'us-west-2.snowflakecomputing.com')]}
+[2026-07-20T08:10:05.444+0000] {network.py:1029} ERROR - Failed to get the response. Hanging? method: post, url: https://tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com:443/session/v1/login-request?request_id=b96d7dbe-c5aa-4119-803c-337ecd370aa0&databaseName=STOCKS_MDS&schemaName=COMMON&warehouse=COMPUTE_WH&request_guid=cc166f91-9eb0-4c6f-9147-cf4b89679adf, headers:{'Content-Type': 'application/json', 'accept': 'application/snowflake', 'User-Agent': 'PythonConnector/3.11.0 (Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36) CPython/3.12.4', 'Content-Encoding': 'gzip'}, data: {"data": {"CLIENT_APP_ID": "PythonConnector", "CLIENT_APP_VERSION": "3.11.0", "SVN_REVISION": null, "ACCOUNT_NAME": "tkchqwm-pm97744", "LOGIN_NAME": "PHOEBE", "CLIENT_ENVIRONMENT": {"APPLICATION": "PythonConnector", "OS": "Linux", "OS_VERSION": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36", "PYTHON_VERSION": "3.12.4", "PYTHON_RUNTIME": "CPython", "PYTHON_COMPILER": "GCC 12.2.0", "OCSP_MODE": "FAIL_OPEN", "TRACING": 20, "LOGIN_TIMEOUT": null, "NETWORK_TIMEOUT": null, "SOCKET_TIMEOUT": null}, "PASSWORD": "**** "SESSION_PARAMETERS": {"CLIENT_PREFETCH_THREADS": 4}}}
+[2026-07-20T08:10:05.448+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-07-20T08:10:05.450+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 1392, in _authenticate
+    auth.authenticate(
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/auth/_auth.py", line 250, in authenticate
+    ret = self._rest._post_request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/network.py", line 734, in _post_request
+    ret = self.fetch(
+          ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/network.py", line 843, in fetch
+    ret = self._request_exec_wrapper(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/network.py", line 979, in _request_exec_wrapper
+    raise e
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/network.py", line 895, in _request_exec_wrapper
+    self._handle_unknown_error(method, full_url, headers, data, conn)
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/network.py", line 1034, in _handle_unknown_error
+    Error.errorhandler_wrapper(
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/errors.py", line 290, in errorhandler_wrapper
+    handed_over = Error.hand_to_other_handler(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/errors.py", line 348, in hand_to_other_handler
+    connection.errorhandler(connection, cursor, error_class, error_value)
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/errors.py", line 221, in default_errorhandler
+    raise error_class(
+snowflake.connector.errors.OperationalError: 250003: 250003: Failed to get the response. Hanging? method: post, url: https://tkchqwm-pm97744.snowflakecomputing.com.snowflakecomputing.com:443/session/v1/login-request?request_id=ef24568c-c3a5-4911-b12e-16b42fd72ec9&databaseName=STOCKS_MDS&schemaName=COMMON&warehouse=COMPUTE_WH&request_guid=b9078005-5a2c-42ee-8423-787323386111
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/minio_to_snowflake.py", line 45, in load_to_snowflake
+    conn = snowflake.connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/__init__.py", line 55, in Connect
+    return SnowflakeConnection(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 451, in __init__
+    self.connect(**kwargs)
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 756, in connect
+    self.__open_connection()
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 1084, in __open_connection
+    self.authenticate_with_retry(self.auth_class)
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 1364, in authenticate_with_retry
+    self._authenticate(auth_instance)
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 1436, in _authenticate
+    raise auth_op from e
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/connection.py", line 1413, in _authenticate
+    auth_instance.handle_timeout(
+  File "/home/airflow/.local/lib/python3.12/site-packages/snowflake/connector/auth/by_plugin.py", line 212, in handle_timeout
+    raise error
+snowflake.connector.errors.OperationalError: 250001: 250001: Could not connect to Snowflake backend after 2 attempt(s).Aborting
+[2026-07-20T08:10:05.461+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=minio_to_snowflake, task_id=load_snowflake, run_id=scheduled__2026-07-20T07:25:00+00:00, execution_date=20260720T072500, start_date=20260720T081001, end_date=20260720T081005
+[2026-07-20T08:10:05.651+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 192 for task load_snowflake (250001: 250001: Could not connect to Snowflake backend after 2 attempt(s).Aborting; 37042)
+[2026-07-20T08:10:05.696+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-07-20T08:10:05.712+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-20T08:10:05.720+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
